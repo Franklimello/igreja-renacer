@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja Renascer - Agenda Semanal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #06b6d4 50%, #0891b2 75%, #1e40af 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="300" r="150" fill="url(%23grad)"/><circle cx="800" cy="200" r="200" fill="url(%23grad)"/><circle cx="600" cy="700" r="180" fill="url(%23grad)"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .church-info h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .church-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .dove-icon {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            color: white;
+            opacity: 0.7;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title-main {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .title-sub {
+            font-size: 36px;
+            font-weight: 300;
+            color: #00d4ff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .agenda-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: perspective(1000px) rotateX(5deg);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .agenda-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #0891b2, #3b82f6);
+            border-radius: 22px;
+            z-index: -1;
+        }
+
+        .agenda-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .agenda-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .agenda-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .day-number {
+            font-size: 32px;
+            font-weight: 900;
+            color: #00d4ff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            min-width: 50px;
+        }
+
+        .event-info h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+
+        .event-info p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .social-handle {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: 60px;
+            height: 60px;
+            top: 40%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            background: #00d4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 212, 255, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .title-main {
+                font-size: 36px;
+            }
+            
+            .title-sub {
+                font-size: 28px;
+            }
+            
+            .agenda-card {
+                padding: 20px;
+            }
+            
+            .day-number {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">🕊️</div>
+            <div class="church-info">
+                <h1>Igreja Renascer</h1>
+                
+            </div>
+        </div>
+
+        <div class="dove-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2M21 9V7L15 1L13.5 2.5L16.17 5.17L10.58 10.76C10.94 11.54 11.76 12.29 13 12.5V18H11V22H13V18H15V22H17V18H15V12.5C16.24 12.29 17.06 11.54 17.42 10.76L12.83 6.17L13.5 5.5L17 9H19.5L21 7.5V9Z"/>
+            </svg>
+        </div>
+
+        <div class="title-section">
+            <h1 class="title-main">AGENDA</h1>
+            <h2 class="title-sub">SEMANAL</h2>
+        </div>
+
+        <div class="agenda-card">
+            <div class="check-icon">✓</div>
+            
+            <div class="agenda-item">
+                <div class="day-number">01</div>
+                <div class="event-info">
+                    <h3>SEGUNDA</h3>
+                    <p>PROGRAMA DE RÁDIO / SERMONTE / 19H30</p>
+                </div>
+            </div>
+
+            <div class="agenda-item">
+                <div class="day-number">03</div>
+                <div class="event-info">
+                    <h3>QUARTA | 19H30</h3>
+                    <p>CÉLULA</p>
+                </div>
+            </div>
+
+            <div class="agenda-item">
+                <div class="day-number">04</div>
+                <div class="event-info">
+                    <h3>QUINTA | 19H30</h3>
+                    <p>ESTUDO BÍBLICO NO TEMPLO</p>
+                </div>
+            </div>
+
+            <div class="agenda-item">
+                <div class="day-number">07</div>
+                <div class="event-info">
+                    <h3>DOMINGO</h3>
+                    <p>EBD / 9H<br>CULTO DE LOUVOR E ADORAÇÃO / 19H30</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-handle">@renascerlaj</div>
+    </div>
+</body>
+</html>
